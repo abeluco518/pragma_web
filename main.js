@@ -215,23 +215,35 @@
     var toggle = $("[data-nav-toggle]");
     var drawer = $("[data-nav-drawer]");
     if (!toggle || !drawer) return;
+    var openLabel = toggle.getAttribute("aria-label");
+    // Amb el menú obert, la resta de la pàgina queda fora del focus i del lector de pantalla
+    var behind = $$("main, footer, .skip-link");
+    var setBehind = function (v) { behind.forEach(function (el) { el.inert = v; }); };
     var open = function () {
       document.body.classList.add("nav-open");
       toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "Tancar el menú");
       drawer.removeAttribute("inert");
+      setBehind(true);
+      var first = drawer.querySelector("summary, a");
+      if (first) first.focus({ preventScroll: true });
     };
-    var close = function () {
+    var close = function (restoreFocus) {
       document.body.classList.remove("nav-open");
       toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", openLabel);
+      drawer.setAttribute("inert", "");
+      setBehind(false);
+      if (restoreFocus) toggle.focus();
     };
     toggle.addEventListener("click", function () {
-      if (document.body.classList.contains("nav-open")) close(); else open();
+      if (document.body.classList.contains("nav-open")) close(true); else open();
     });
     drawer.addEventListener("click", function (e) {
-      if (e.target.closest("a")) close();
+      if (e.target.closest("a")) close(false);
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && document.body.classList.contains("nav-open")) close();
+      if (e.key === "Escape" && document.body.classList.contains("nav-open")) close(true);
     });
   }
 
