@@ -128,7 +128,7 @@
     if (!wrap || !D.orient) return;
     wrap.innerHTML = (D.orient.options || []).map(function (o) {
       return '' +
-        '<button type="button" class="orient-option" data-target="' + escHTML(o.target) + '" aria-pressed="false">' +
+        '<button type="button" class="orient-option" data-id="' + escHTML(o.id) + '" data-target="' + escHTML(o.target) + '" aria-pressed="false">' +
           '<span class="tick" aria-hidden="true">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>' +
           '</span>' +
@@ -344,13 +344,24 @@
     var targets = (D.orient && D.orient.targets) || {};
     var c = D.contact || {};
 
+    var options = {};
+    ((D.orient && D.orient.options) || []).forEach(function (o) { options[o.id] = o; });
+    var who = null, topic = null;
+
     root.addEventListener("click", function (e) {
       var opt = e.target.closest(".orient-option");
       if (!opt) return;
-      $$(".orient-option", root).forEach(function (o) {
+      $$(".orient-option", opt.closest('[role="group"]')).forEach(function (o) {
         o.setAttribute("aria-pressed", o === opt ? "true" : "false");
       });
-      render(targets[opt.getAttribute("data-target")]);
+      if (opt.hasAttribute("data-who")) who = opt.getAttribute("data-who"); else topic = opt;
+      if (!topic) return;
+      if (!who) {
+        result.innerHTML = '<p class="result-body">Per orientar-te millor, digues primer per a qui és.</p>';
+        return;
+      }
+      var o = options[topic.getAttribute("data-id")] || {};
+      render(targets[who === "adult" ? (D.orient.adultTarget || "clinic") : (o.target || topic.getAttribute("data-target"))]);
     });
 
     function render(t) {

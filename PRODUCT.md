@@ -43,13 +43,13 @@ A multidisciplinary assessment and diagnosis process (Avaluació i diagnòstic) 
 - Static HTML, CSS and JavaScript with no build step, hosted on Hostinger at pragmagrup.com. `enviar.php` sends the contact form by email.
 - Frequently edited content lives in `lib/manifest.js` and is repeated in the HTML so that pages work without JavaScript.
 - The service finder orients people; it does not diagnose or make clinical assessments.
+- The finder first asks who the help is for. Pragma Clínic takes everything for adults and all psychiatry; everything else for children and adolescents goes to Pragma Institut (emotions and anxiety to its child and youth psychology, assessment to the Avaluació i diagnòstic unit). Decided by the owner on 2026-12-22.
 - The contact form is not an emergency channel; immediate risk is directed to 112. It asks people not to send clinical detail.
 - With PRAGMA Assist, the company never receives users' identities, reasons for consultation, diagnoses or session content.
 - PRAGMA Empresa does not replace emergency services or the occupational risk prevention service.
 
 **Undecided or missing:**
 - Enya Panadero's title: "Psicòloga clínica" in `lib/manifest.js`, "Psicòloga" in `nosaltres.html`.
-- Where the finder should send a child with anxiety or emotional difficulties.
 - Licence numbers and individual descriptions for the team.
 - Facts about reply times, the first visit and fees.
 

@@ -196,22 +196,28 @@
         <div class="section-head">
           <p class="eyebrow">Orientació</p>
           <h2 id="orient-title" class="title-lg">No saps quin servei necessites?</h2>
-          <p class="lead">Tria el que s'hi assembli més i t'indiquem per on començar. Si no ho tens clar, també ens pots escriure directament.</p>
+          <p class="lead">Digues per a qui és i què et preocupa, i t'indiquem per on començar. Si no ho tens clar, també ens pots escriure directament.</p>
           <p class="orient-disclaimer">Aquesta eina no fa diagnòstics ni valoracions clíniques. Només t'orienta cap al lloc on et podrem escoltar amb calma.</p>
         </div>
         <div class="orient-panel">
-          <div class="orient-options" role="group" aria-label="Què et preocupa" data-managed="orient-options">
-            <button type="button" class="orient-option" data-target="institut" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>Aprenentatge / estudis</span></button>
-            <button type="button" class="orient-option" data-target="institut" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>Llenguatge / parla</span></button>
-            <button type="button" class="orient-option" data-target="institut" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>Comportament</span></button>
-            <button type="button" class="orient-option" data-target="clinic" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>Emocions</span></button>
-            <button type="button" class="orient-option" data-target="clinic" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>Ansietat / estat d'ànim</span></button>
-            <button type="button" class="orient-option" data-target="uad" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>Avaluació / diagnòstic</span></button>
-            <button type="button" class="orient-option" data-target="clinic" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>Psiquiatria</span></button>
-            <button type="button" class="orient-option" data-target="general" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>No n'estic segur/a</span></button>
+          <p class="orient-step" id="orient-who-label">Per a qui és?</p>
+          <div class="orient-options orient-options--who" role="group" aria-labelledby="orient-who-label">
+            <button type="button" class="orient-option" data-who="child" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>Un infant o adolescent</span></button>
+            <button type="button" class="orient-option" data-who="adult" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>Una persona adulta</span></button>
+          </div>
+          <p class="orient-step" id="orient-topic-label">Què et preocupa?</p>
+          <div class="orient-options" role="group" aria-labelledby="orient-topic-label" data-managed="orient-options">
+            <button type="button" class="orient-option" data-id="aprenentatge" data-target="institut" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>Aprenentatge / estudis</span></button>
+            <button type="button" class="orient-option" data-id="llenguatge" data-target="institut" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>Llenguatge / parla</span></button>
+            <button type="button" class="orient-option" data-id="comportament" data-target="institut" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>Comportament</span></button>
+            <button type="button" class="orient-option" data-id="emocions" data-target="infantil" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>Emocions</span></button>
+            <button type="button" class="orient-option" data-id="anim" data-target="infantil" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>Ansietat / estat d'ànim</span></button>
+            <button type="button" class="orient-option" data-id="avaluacio" data-target="uad" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>Avaluació / diagnòstic</span></button>
+            <button type="button" class="orient-option" data-id="psiquiatria" data-target="clinic" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>Psiquiatria</span></button>
+            <button type="button" class="orient-option" data-id="dubte" data-target="institut" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>No n'estic segur/a</span></button>
           </div>
           <div class="orient-result" data-orient-result role="status">
-            <p class="result-body">Tria una opció per veure on et podem atendre. Si cap no encaixa, <a href="contacte.html#formulari">escriu-nos</a> i t'orientem.</p>
+            <p class="result-body">Tria per a qui és i què et preocupa per veure on et podem atendre. Si cap opció no encaixa, <a href="contacte.html#formulari">escriu-nos</a> i t'orientem.</p>
           </div>
         </div>
       </div>
