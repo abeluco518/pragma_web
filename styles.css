@@ -83,7 +83,7 @@
   --prose:   66ch;
   --radius:  14px;
   --radius-lg: 26px;
-  --section-y: clamp(4.5rem, 3rem + 8vw, 10rem);
+  --section-y: clamp(4rem, 3rem + 4.5vw, 7.5rem);
 
   /* --- Tipografies --- */
   --serif: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
@@ -162,6 +162,7 @@ h1 em, h2 em, h3 em {
   font-weight: 380;
 }
 
+.prose a, .hero-alt a, .close-alt a { text-decoration-skip-ink: auto; }
 ::selection { background: var(--accent); color: var(--accent-contrast); }
 
 :focus-visible {
@@ -169,7 +170,7 @@ h1 em, h2 em, h3 em {
   outline-offset: 3px;
   border-radius: 4px;
 }
-:is(.section--ink, .centres, .uad, .page-cta, .site-footer) :focus-visible { outline-color: var(--sand); }
+:is(.section--ink, .centres, .uad, .page-cta, .page-close, .site-footer) :focus-visible { outline-color: var(--sand); }
 
 .skip-link {
   position: fixed; top: -120px; left: 1rem;
@@ -299,8 +300,8 @@ h1 em, h2 em, h3 em {
   border-color: var(--line);
 }
 .btn--ghost:hover { border-color: var(--accent); background: var(--branch-tint); box-shadow: none; }
-.section--ink .btn--ghost, .uad .btn--ghost { --btn-fg: var(--bone); border-color: rgba(246,242,234,.28); }
-.section--ink .btn--ghost:hover, .uad .btn--ghost:hover { background: rgba(246,242,234,.08); }
+.section--ink .btn--ghost, .uad .btn--ghost, .page-close .btn--ghost { --btn-fg: var(--bone); border-color: rgba(246,242,234,.28); }
+.section--ink .btn--ghost:hover, .uad .btn--ghost:hover, .page-close .btn--ghost:hover { background: rgba(246,242,234,.08); }
 
 .btn--lg { padding: 1.15rem 2rem; font-size: var(--step-0); }
 
@@ -511,6 +512,8 @@ h1 em, h2 em, h3 em {
 }
 .nav-primary a:hover, .nav-primary a[aria-current="page"] { color: var(--text); }
 .nav-primary a:hover::after, .nav-primary a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
+
+@media (min-width: 1320px) { .nav-primary > a, .nav-drop > a { font-size: .9rem; } }
 
 /* --- Desplegable de serveis (Institut / Clínic) al menú principal --- */
 .nav-drop { position: relative; }
@@ -730,7 +733,7 @@ body.nav-open .nav-drawer .drawer-foot { opacity: 1; }
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(2.5rem, 1rem + 6vw, 5rem);
-  align-items: end;
+  align-items: center;
 }
 .hero-lede { position: relative; z-index: 2; }
 .hero-kicker { margin-bottom: 1.8rem; }
@@ -771,10 +774,6 @@ body.nav-open .nav-drawer .drawer-foot { opacity: 1; }
   text-transform: uppercase;
   color: var(--ink-soft);
 }
-.hero-audience li { display: flex; align-items: center; gap: 1.4rem; }
-.hero-audience li:not(:last-child)::after {
-  content: "·"; color: var(--accent);
-}
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -792,6 +791,7 @@ body.nav-open .nav-drawer .drawer-foot { opacity: 1; }
   color: var(--muted);
 }
 .hero-meta .num {
+  flex: none;
   font-family: var(--serif);
   font-size: var(--step-2);
   color: var(--text);
@@ -837,6 +837,7 @@ body.nav-open .nav-drawer .drawer-foot { opacity: 1; }
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.6rem;
+  align-content: start;
   padding: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(1rem, 3vw, 3rem);
   border-bottom: 1px solid var(--line-on-dark);
   transition: background-color .6s var(--ease-out);
@@ -1036,48 +1037,72 @@ body.nav-open .nav-drawer .drawer-foot { opacity: 1; }
 .uad .section-head h2, .uad .section-head .lead { color: var(--paper); }
 .uad .section-head .lead { color: var(--bone); }
 .uad .eyebrow { color: var(--sand); }
+.uad-timeline, .uad-light {
+  --step-line: var(--line-on-dark-2);
+  --step-num: var(--sand);
+  --step-title: var(--paper);
+  --step-text: var(--bone);
+}
+.uad-light .uad-timeline {
+  --step-line: var(--line);
+  --step-num: var(--accent);
+  --step-title: var(--ink);
+  --step-text: var(--ink-soft);
+}
 .uad-timeline {
   display: grid;
-  gap: 1px;
-  background: var(--line-on-dark);
-  border-top: 1px solid var(--line-on-dark);
-  border-bottom: 1px solid var(--line-on-dark);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.8rem, 1rem + 2.5vw, 3rem) clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
 }
 .uad-step {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 1.5rem 2rem;
-  padding: clamp(1.6rem, 1rem + 2.5vw, 2.8rem) 0;
-  background: var(--petrol);
-  align-items: start;
   position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: .9rem 1rem;
+  align-content: start;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--step-line);
 }
 .uad-step .step-num {
   font-family: var(--serif);
-  font-size: var(--step-3);
+  font-size: var(--step-2);
   font-style: italic;
-  color: var(--sand);
-  line-height: 1;
-  min-width: 3ch;
+  color: var(--step-num);
+  line-height: 1.1;
 }
 .uad-step .step-body h3 {
-  font-size: var(--step-2);
-  color: var(--paper);
-  margin-bottom: .4rem;
+  font-size: var(--step-1);
+  line-height: 1.2;
+  color: var(--step-title);
+  margin-bottom: .5rem;
 }
-.uad-step .step-body p { color: var(--bone); max-width: 52ch; font-size: var(--step--1); }
+.uad-step .step-body p { color: var(--step-text); max-width: 46ch; font-size: var(--step-0); line-height: 1.55; }
 .uad-step::after {
   content: "";
   position: absolute;
-  left: 0; bottom: -1px;
+  left: 0; top: -1px;
   height: 1px;
   width: 100%;
-  background: var(--sand);
+  background: var(--step-num);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 1s var(--ease-out);
 }
 .uad-step.is-visible::after { transform: scaleX(1); }
+@media (min-width: 720px) {
+  .uad-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1080px) {
+  .uad-timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .uad-timeline:has(> :nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .uad-step { grid-template-columns: minmax(0, 1fr); }
+}
+/* Portada: resum de l'avaluació amb fotografia */
+.uad-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.5rem, 1rem + 5vw, 5rem); align-items: center; }
+.uad-split .media { box-shadow: none; }
+.uad-split .section-head { margin-bottom: 0; }
+@media (max-width: 959px) { .uad-split .media { aspect-ratio: 4 / 3; } }
+@media (min-width: 960px) { .uad-split { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); } }
 .uad-note {
   margin-top: 2rem;
   font-size: var(--step--1);
@@ -1208,7 +1233,11 @@ body.nav-open .nav-drawer .drawer-foot { opacity: 1; }
 .contact-route svg { width: 1.4rem; height: 1.4rem; color: var(--accent); margin-bottom: .8rem; }
 .contact-route .route-title { font-family: var(--serif); font-size: var(--step-2); line-height: 1.1; }
 .contact-route .route-detail { font-size: var(--step--1); color: var(--ink-soft); }
-.contact-extra { display: grid; gap: 2rem; margin-top: clamp(2rem, 4vw, 3rem); max-width: 68ch; }
+.contact-extra { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem clamp(2rem, 1rem + 5vw, 5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+.contact-facts { display: grid; gap: 2rem; align-content: start; }
+.first-visit h3 { font-size: var(--step-2); line-height: 1.15; }
+.first-visit p { margin-top: 1rem; color: var(--ink-soft); font-size: var(--step-1); line-height: 1.55; max-width: 52ch; }
+@media (min-width: 900px) { .contact-extra { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); } }
 .contact-hours { font-size: var(--step--1); color: var(--ink-soft); line-height: 1.7; }
 .contact-hours a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .contact-aid { display: grid; gap: .8rem; justify-items: start; padding-top: 1.6rem; border-top: 1px solid var(--line); }
@@ -1371,6 +1400,28 @@ body.nav-open .nav-drawer .drawer-foot { opacity: 1; }
   content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--accent);
 }
 
+/* Capçalera de pàgina amb la foto al costat (Institut, Clínic, avaluació i serveis) */
+.page-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: center; }
+.page-hero:has(.page-hero-grid) { padding-top: clamp(7rem, 9vw, 9rem); }
+@media (max-width: 899px) { .page-hero-grid > .media { aspect-ratio: 4 / 3; } }
+@media (min-width: 900px) {
+  .page-hero-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); }
+  .page-hero-grid .page-title { font-size: clamp(2.9rem, 1.4rem + 3.7vw, 5rem); }
+}
+
+/* Títol a l'esquerra, text a la dreta */
+.intro-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem clamp(2rem, 1rem + 5vw, 5rem); }
+.intro-split .prose { font-size: var(--step-0); }
+.intro-split .prose p:first-child { margin-top: 0; font-size: var(--step-1); line-height: 1.5; color: var(--ink); }
+.intro-split .prose p:last-child { margin-bottom: 0; }
+@media (min-width: 900px) { .intro-split { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); } }
+
+/* A qui ens adrecem: foto i llista */
+.who-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 1rem + 5vw, 5rem); align-items: center; }
+.who-split .media { aspect-ratio: 4 / 3; }
+.who-split .feature-list { margin-top: 1.8rem; }
+@media (min-width: 900px) { .who-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
 /* Bloc de dues columnes editorial */
 .duo {
   display: grid;
@@ -1384,18 +1435,16 @@ body.nav-open .nav-drawer .drawer-foot { opacity: 1; }
 .duo-media .ph { box-shadow: var(--shadow-soft); }
 
 /* Llista de fites / valors */
-.feature-list { display: grid; gap: 1px; background: var(--line-soft); border-block: 1px solid var(--line-soft); }
+.feature-list { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: clamp(2rem, 1rem + 4vw, 4.5rem); }
 .feature-list li {
-  background: var(--bg);
-  padding: 1.4rem 0;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 1.4rem;
-  align-items: baseline;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
 }
-.feature-list .fl-num { font-family: var(--serif); font-style: italic; color: var(--accent); }
-.feature-list h3 { font-family: var(--sans); font-size: var(--step-0); font-weight: 600; letter-spacing: 0; }
-.feature-list p { color: var(--ink-soft); font-size: var(--step--1); grid-column: 2; }
+.feature-list h3 { font-size: var(--step-1); line-height: 1.2; }
+.feature-list p { color: var(--ink-soft); margin-top: .45rem; max-width: 54ch; line-height: 1.55; }
+@media (min-width: 720px) {
+  .feature-list:not(.feature-list--stack) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 /* CTA final de pàgina */
 .page-cta {
@@ -1407,38 +1456,46 @@ body.nav-open .nav-drawer .drawer-foot { opacity: 1; }
 .page-cta p { color: var(--bone); max-width: 46ch; margin: 1.2rem auto 2rem; }
 .page-cta .eyebrow { color: var(--sand); }
 .page-cta .eyebrow::before { display: none; }
-/* Marca paraigua: el botó (accent = petroli) desapareixeria sobre el fons petroli */
-:root:not([data-branch]) .page-cta .btn { --btn-bg: var(--paper); --btn-fg: var(--petrol); }
+/* Sobre petroli el botó és sempre clar: petroli i verd hi desapareixen, terracota hi queda apagat */
+.page-cta .btn, .page-close .btn:not(.btn--ghost) { --btn-bg: var(--paper); --btn-fg: var(--petrol); }
 
-/* Grid de serveis de branca (pàgines institut/clinic) */
-.branch-services {
+/* Tancament: què passa a la primera visita i com contactar */
+.page-close { background: var(--petrol); color: var(--bone); }
+.page-close-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.5rem, 1rem + 6vw, 6rem); }
+.page-close h2 { color: var(--paper); font-size: var(--step-3); }
+.page-close h3 { color: var(--paper); font-size: var(--step-2); line-height: 1.15; }
+.close-visit p { margin-top: 1.4rem; font-size: var(--step-1); line-height: 1.55; max-width: 52ch; }
+.close-contact { align-self: start; }
+@media (max-width: 899px) { .close-contact { padding-top: 2.2rem; border-top: 1px solid var(--line-on-dark-2); } }
+.close-contact > p { margin-top: .8rem; max-width: 46ch; }
+.close-contact .hero-actions { margin-top: 1.8rem; }
+.close-contact .close-alt { margin-top: 1.2rem; font-size: var(--step--1); }
+.close-alt a { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 900px) { .page-close-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); } }
+
+/* Llista de serveis de branca (pàgines institut/clinic): tota la fila és enllaç */
+.service-list { border-bottom: 1px solid var(--line); }
+.service-list a {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
+  gap: .4rem 2rem;
+  padding: clamp(1.3rem, 1rem + 1vw, 1.9rem) 0;
+  border-top: 1px solid var(--line);
+  transition: background-color .35s var(--ease-out), color .35s var(--ease-out);
 }
-.branch-service {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: clamp(1.4rem, 1rem + 1.5vw, 2rem);
-  display: grid;
-  gap: .6rem;
-  align-content: start;
-  background: var(--surface);
-  transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out), border-color .5s var(--ease-out);
+.service-list h3 { font-size: var(--step-2); line-height: 1.15; transition: color .3s var(--ease-out); }
+.service-list p { color: var(--ink-soft); max-width: 52ch; line-height: 1.55; }
+.service-list .bs-link { color: var(--accent); font-size: var(--step--1); font-weight: 500; text-decoration: underline transparent; text-underline-offset: 4px; transition: text-decoration-color .3s var(--ease-out); }
+.service-list a:hover h3 { color: var(--accent); }
+.service-list a:hover .bs-link { text-decoration-color: currentColor; }
+@media (min-width: 900px) {
+  .service-list a { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 7rem; align-items: baseline; }
+  .service-list .bs-link { text-align: right; }
 }
-.branch-service:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); border-color: var(--accent); }
-.branch-service h3 { font-family: var(--serif); font-size: var(--step-1); font-weight: 380; }
-.branch-service p { color: var(--ink-soft); font-size: var(--step--1); }
-.branch-service .bs-link { margin-top: .3rem; color: var(--accent); font-size: var(--step--1); font-weight: 500; }
 
-@media (min-width: 720px) {
-  .branch-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .feature-list p { grid-column: 2; }
-}
 @media (min-width: 960px) {
   .duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .duo--text-wide { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
-  .branch-services { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* =============================================================
@@ -1528,7 +1585,7 @@ body.nav-open .nav-drawer .drawer-foot { opacity: 1; }
 }
 
 /* Confidencialitat: què sap / què no rep l'empresa */
-.compare { display: grid; gap: 1.5rem; }
+.compare { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 .compare-col {
   display: grid;
   gap: 1.1rem;
@@ -1586,7 +1643,7 @@ body.nav-open .nav-drawer .drawer-foot { opacity: 1; }
   padding-bottom: 3rem;
   border-bottom: 1px solid rgba(246,242,234,.14);
 }
-.footer-brand { display: grid; gap: 1.2rem; max-width: 34ch; }
+.footer-brand { display: grid; align-content: start; justify-items: start; gap: 1.2rem; max-width: 34ch; }
 .footer-brand .brand { color: var(--paper); }
 .footer-brand .brand .brand-sub { color: var(--sand); border-color: var(--line-on-dark-2); }
 .footer-brand p { color: var(--bone); font-size: var(--step--1); }
@@ -1724,15 +1781,19 @@ body.nav-open .nav-drawer .drawer-foot { opacity: 1; }
   .split-panel:last-of-type { border-right: 0; }
   .split-connector { grid-column: 1 / -1; }
   .orient-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
-  .uad-step { grid-template-columns: 4rem minmax(0, 1fr); gap: 2rem 3rem; }
+  .orient-options { grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); }
+  
   .contact-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
   .exp-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
   .team-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .method-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .footer-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  .footer-top { grid-template-columns: minmax(0, .7fr) minmax(0, 1.7fr); }
   .footer-cols { grid-template-columns: repeat(4, minmax(min-content, 1fr)); }
   .services-editorial { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Entre 960 i 1279px "desenvolupament," tocaria la foto: titular una mica més petit */
+@media (min-width: 960px) and (max-width: 1279px) { .hero-title { font-size: 6.9vw; } }
 
 @media (min-width: 1280px) {
   .services-editorial { grid-template-columns: repeat(3, minmax(0, 1fr)); }

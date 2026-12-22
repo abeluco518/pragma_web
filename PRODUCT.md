@@ -50,7 +50,7 @@ A multidisciplinary assessment and diagnosis process (Avaluació i diagnòstic) 
 
 **Undecided or missing:**
 - Licence numbers and individual descriptions for the team.
-- Facts about reply times, the first visit and fees.
+- Facts about reply times and fees.
 
 ## Brand Commitments
 

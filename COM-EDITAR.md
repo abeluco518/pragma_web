@@ -23,6 +23,10 @@ Ahí están, en un solo sitio, los contenidos que cambian a menudo:
 | Enlaces de redes sociales | bloque `social` |
 | El orientador de servicio (opciones y a dónde llevan) | bloque `orient` |
 
+El texto **"La primera visita és per escoltar-te"** no está en ese archivo: se repite en la
+portada, `contacte.html`, `institut.html`, `clinic.html`, `uad.html` y las 8 páginas de
+`serveis/`. Si lo cambias, cámbialo en todas (buscar y reemplazar).
+
 Reglas:
 - Escribe el texto **entre las comillas**. No borres las comas ni los corchetes.
 - Si un dato todavía no lo tienes, deja `"[PENDENT]"`. **No inventes datos**
