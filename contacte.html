@@ -42,7 +42,7 @@
           <a href="serveis/reforc-escolar.html">Reforç escolar</a>
           <a href="serveis/habilitats-socials.html">Habilitats socials</a>
           <a href="uad.html">Avaluació i diagnòstic</a>
-          <a class="nav-dropdown-all" href="institut.html">Tot l'Institut <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="nav-dropdown-all" href="institut.html">Tot l'Institut</a>
         </div>
       </div>
       <div class="nav-drop">
@@ -51,7 +51,7 @@
           <a href="serveis/psicologia-clinica.html">Psicologia clínica</a>
           <a href="serveis/psiquiatria.html">Psiquiatria</a>
           <a href="serveis/grups-terapeutics.html">Grups terapèutics</a>
-          <a class="nav-dropdown-all" href="clinic.html">Tot el Clínic <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="nav-dropdown-all" href="clinic.html">Tot el Clínic</a>
         </div>
       </div>
       <a href="uad.html">Avaluació i diagnòstic</a>
@@ -60,7 +60,7 @@
       <a href="empresa.html">Empresa</a>
     </nav>
     <div class="header-cta">
-      <a class="btn" href="contacte.html">Demanar hora <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="btn" href="contacte.html">Demanar hora</a>
     </div>
     <button class="nav-toggle" data-nav-toggle aria-label="Obrir el menú" aria-expanded="false" aria-controls="nav-drawer"><span></span></button>
   </div>
@@ -79,7 +79,7 @@
             <a href="serveis/reforc-escolar.html">Reforç escolar</a>
             <a href="serveis/habilitats-socials.html">Habilitats socials</a>
             <a href="uad.html">Avaluació i diagnòstic</a>
-            <a class="nav-dropdown-all" href="institut.html">Tot l'Institut &rarr;</a>
+            <a class="nav-dropdown-all" href="institut.html">Tot l'Institut</a>
           </div>
         </details>
       </li>
@@ -90,7 +90,7 @@
             <a href="serveis/psicologia-clinica.html">Psicologia clínica</a>
             <a href="serveis/psiquiatria.html">Psiquiatria</a>
             <a href="serveis/grups-terapeutics.html">Grups terapèutics</a>
-            <a class="nav-dropdown-all" href="clinic.html">Tot el Clínic &rarr;</a>
+            <a class="nav-dropdown-all" href="clinic.html">Tot el Clínic</a>
           </div>
         </details>
       </li>
@@ -102,7 +102,7 @@
     </ul>
   </nav>
   <div class="drawer-foot">
-    <a class="btn" href="contacte.html">Demanar hora <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+    <a class="btn" href="contacte.html">Demanar hora</a>
     <p>Passeig del Terraplè, 40<br>Carrer del Molí, 4 · Molins de Rei</p>
   </div>
 </div>
@@ -118,6 +118,10 @@
       </nav>
       <h1 class="page-title">Comencem per <em>escoltar-te</em></h1>
       <p class="page-intro">No cal que sàpigues exactament quin professional necessites. Explica'ns què passa i t'orientem cap al lloc més adequat: Institut, Clínic o Avaluació i diagnòstic.</p>
+      <div class="hero-actions">
+        <a class="btn btn--ghost btn--lg" href="tel:+34936689974">Truca al 936 68 99 74</a>
+        <a class="btn btn--ghost btn--lg" href="https://wa.me/34618238304">WhatsApp 618 23 83 04</a>
+      </div>
     </div>
   </section>
 
@@ -126,7 +130,7 @@
       <div class="section-head">
         <p class="eyebrow">Formulari</p>
         <h2 id="c-form-title" class="title-lg">Escriu-nos la teva consulta</h2>
-        <p class="lead">Et respondrem al més aviat possible. Si prefereixes, també pots trucar o venir.</p>
+        <p class="lead">Et respondrem al més aviat possible. Els camps sense marca són obligatoris.</p>
       </div>
 
       <div class="contact-grid">
@@ -145,7 +149,7 @@
           <div class="field-row">
             <div class="field">
               <label for="c-tel">Telèfon</label>
-              <input id="c-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required>
+              <input id="c-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" pattern="(?:\D*\d){9,}\D*" title="Escriu un telèfon de 9 xifres o més" required>
             </div>
             <div class="field">
               <label for="c-email">Correu electrònic</label>
@@ -174,13 +178,13 @@
               </select>
             </div>
             <div class="field">
-              <label for="c-edat">Edat aproximada</label>
+              <label for="c-edat">Edat aproximada <span class="opt">(opcional)</span></label>
               <input id="c-edat" name="edat" type="text" inputmode="numeric" placeholder="p. ex. 9 anys">
             </div>
           </div>
           <div class="field-row">
             <div class="field">
-              <label for="c-servei">Servei d'interès</label>
+              <label for="c-servei">Servei d'interès <span class="opt">(opcional)</span></label>
               <select id="c-servei" name="servei">
                 <option value="">Encara no ho sé</option>
                 <option>Logopèdia</option>
@@ -196,7 +200,7 @@
               </select>
             </div>
             <div class="field">
-              <label for="c-centre">Centre</label>
+              <label for="c-centre">Centre <span class="opt">(opcional)</span></label>
               <select id="c-centre" name="centre">
                 <option value="">No ho sé</option>
                 <option>Pragma Institut</option>
@@ -206,15 +210,15 @@
           </div>
           <div class="field">
             <label for="c-msg">Missatge</label>
-            <textarea id="c-msg" name="missatge" required></textarea>
-            <span class="hint">Amb el que ens vulguis explicar n'hi ha prou per començar. No cal detall clínic ni informació sensible.</span>
+            <textarea id="c-msg" name="missatge" required aria-describedby="c-msg-hint"></textarea>
+            <span class="hint" id="c-msg-hint">Amb el que ens vulguis explicar n'hi ha prou per començar. No cal detall clínic ni informació sensible.</span>
           </div>
           <label class="field-check">
             <input type="checkbox" name="privacitat" required>
             <span>He llegit i accepto la <a href="legal/politica-privacitat.html">política de privadesa</a> i el tractament de les meves dades per respondre la consulta.</span>
           </label>
           <div>
-            <button type="submit" class="btn btn--lg">Enviar consulta <span class="btn-arrow" aria-hidden="true">&rarr;</span></button>
+            <button type="submit" class="btn btn--lg">Enviar consulta</button>
           </div>
           <p class="form-status" data-form-status role="status" hidden></p>
           <p class="hint">Aquest formulari no és un canal d'urgències ni una eina de diagnòstic. Si hi ha una situació de risc immediat, truca al 112.</p>
@@ -228,10 +232,6 @@
             <a href="https://maps.google.com/?q=Passeig+del+Terrapl%C3%A8+40+Molins+de+Rei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><strong>Com arribar: Pragma Institut</strong><br>Passeig del Terraplè, 40 · 08750 Molins de Rei</span></a>
             <a href="https://maps.google.com/?q=Carrer+del+Mol%C3%AD+4+Molins+de+Rei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><strong>Com arribar: Pragma Clínic</strong><br>Carrer del Molí, 4 · 08750 Molins de Rei</span></a>
             <div class="contact-quick-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Horari</strong><br>Dilluns a divendres, 9.00–20.30 h · Dissabte, 9.00–12.00 h · Diumenge, tancat</span></div>
-          </div>
-          <div class="contact-locations" data-managed="contact-locations">
-            <div class="location"><span class="loc-branch">Molins de Rei</span><h3>Pragma Institut</h3><p>Passeig del Terraplè, 40 · 08750 Molins de Rei, Barcelona</p><p>Horari: Dl a Dv, 9.00–20.30 h · Ds, 9.00–12.00 h · Dg, tancat</p><p><a href="https://maps.google.com/?q=Passeig+del+Terrapl%C3%A8+40+Molins+de+Rei">Com arribar</a></p></div>
-            <div class="location"><span class="loc-branch">Molins de Rei</span><h3>Pragma Clínic</h3><p>Carrer del Molí, 4 · 08750 Molins de Rei, Barcelona</p><p>Horari: Dl a Dv, 9.00–20.30 h · Ds, 9.00–12.00 h · Dg, tancat</p><p><a href="https://maps.google.com/?q=Carrer+del+Mol%C3%AD+4+Molins+de+Rei">Com arribar</a></p></div>
           </div>
         </aside>
       </div>

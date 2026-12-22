@@ -34,19 +34,9 @@
     ["institut", "clinic"].forEach(function (branch) {
       var wrap = clearManaged($('[data-managed="services-' + branch + '"]'));
       if (!wrap) return;
-      var list = D.services[branch] || [];
-      wrap.innerHTML = list.map(function (s, i) {
-        var featClass = s.feature ? " service-row--feature" : "";
-        var idx = ("0" + (i + 1)).slice(-2);
-        return '' +
-          '<article class="service-row' + featClass + '" data-reveal>' +
-            '<span class="service-idx">' + idx + '</span>' +
-            '<h4>' + escHTML(s.name) + '</h4>' +
-            '<p>' + escHTML(s.desc) + '</p>' +
-            '<a class="service-link" href="serveis/' + escHTML(s.slug) + '.html">' +
-              'Veure el servei <span class="btn-arrow" aria-hidden="true">&rarr;</span>' +
-            '</a>' +
-          '</article>';
+      wrap.innerHTML = (D.services[branch] || []).map(function (s) {
+        var href = s.href == null ? "serveis/" + s.slug + ".html" : s.href;
+        return "<li>" + (href ? '<a href="' + escHTML(href) + '">' + escHTML(s.name) + "</a>" : escHTML(s.name)) + "</li>";
       }).join("");
     });
   }
@@ -211,15 +201,6 @@
   /* -------------------------------------------------------------------------
      INITS
      ------------------------------------------------------------------------- */
-  function initSplash() {
-    var splash = $("[data-splash]");
-    if (!splash) return;
-    var hide = function () { splash.classList.add("is-out"); };
-    if (document.readyState === "complete") setTimeout(hide, 400);
-    else window.addEventListener("load", function () { setTimeout(hide, 300); });
-    setTimeout(hide, 3500);
-  }
-
   function initHeader() {
     var header = $("[data-header]");
     if (!header) return;
@@ -348,66 +329,136 @@
     var root = $("[data-orient]");
     if (!root) return;
     var result = $("[data-orient-result]", root);
-    var btn = $("[data-orient-cta]", root);
     var targets = (D.orient && D.orient.targets) || {};
-    var chosen = null;
+    var c = D.contact || {};
 
     root.addEventListener("click", function (e) {
       var opt = e.target.closest(".orient-option");
       if (!opt) return;
       $$(".orient-option", root).forEach(function (o) {
-        if (o !== opt) o.setAttribute("aria-pressed", "false");
+        o.setAttribute("aria-pressed", o === opt ? "true" : "false");
       });
-      var now = opt.getAttribute("aria-pressed") === "true";
-      opt.setAttribute("aria-pressed", now ? "false" : "true");
-      chosen = now ? null : opt.getAttribute("data-target");
-      render();
+      render(targets[opt.getAttribute("data-target")]);
     });
 
-    if (btn) btn.addEventListener("click", function () {
-      if (chosen && targets[chosen]) window.location.href = targets[chosen].href;
-      else if (result) result.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
-    });
-
-    function render() {
-      if (!result) return;
-      if (!chosen || !targets[chosen]) { result.hidden = true; return; }
-      var t = targets[chosen];
-      result.hidden = false;
-      result.innerHTML = '' +
+    function render(t) {
+      if (!t || !result) return;
+      var q = [];
+      if (t.servei) q.push("servei=" + encodeURIComponent(t.servei));
+      if (t.centre) q.push("centre=" + encodeURIComponent(t.centre));
+      var form = "contacte.html" + (q.length ? "?" + q.join("&") : "") + "#formulari";
+      var more = t.more && t.href ? '<a class="link-underline" href="' + escHTML(t.href) + '">' + escHTML(t.more) + "</a>" : "";
+      var alt = c.phoneHref
+        ? '<p class="result-alt">També pots trucar-nos al <a href="' + escHTML(c.phoneHref) + '">' + escHTML(c.phone) + "</a>" +
+          (c.whatsapp ? ' o escriure\'ns per <a href="' + escHTML(c.whatsapp) + '">WhatsApp</a>' : "") + ".</p>"
+        : "";
+      // t.label pot dur <em>: ve del manifest, no de l'usuari
+      result.innerHTML =
         '<span class="result-label">Et proposem</span>' +
-        '<p class="result-target">' + t.label + '</p>' +
-        '<p class="result-body">' + escHTML(t.body) + '</p>' +
-        '<a class="link-underline" href="' + escHTML(t.href) + '">Anar-hi <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>';
+        '<p class="result-target">' + t.label + "</p>" +
+        '<p class="result-body">' + escHTML(t.body) + "</p>" +
+        '<div class="result-actions"><a class="btn" href="' + escHTML(form) + '">Escriu-nos</a>' + more + "</div>" +
+        alt;
+      if (result.getBoundingClientRect().bottom > window.innerHeight) {
+        result.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+      }
     }
   }
 
   function initContactForm() {
     var form = $("[data-contact-form]");
     if (!form) return;
-    var status = $("[data-form-status]", form) || $("[data-form-status]");
+    var status = $("[data-form-status]", form);
     var endpoint = (D.contact && D.contact.formEndpoint) || "";
+    var c = D.contact || {};
+
+    // Ve de l'orientador: contacte.html?servei=…&centre=…
+    var params = new URLSearchParams(window.location.search);
+    ["servei", "centre"].forEach(function (k) {
+      var el = form.elements[k];
+      var v = params.get(k);
+      if (el && v && [].some.call(el.options, function (o) { return o.value === v; })) el.value = v;
+    });
+
+    function message(el) {
+      var v = el.validity;
+      if (el.type === "checkbox") return "Cal acceptar la política de privadesa per enviar la consulta.";
+      if (v.valueMissing) return el.tagName === "SELECT" ? "Tria una opció." : "Aquest camp és obligatori.";
+      if (el.type === "email") return "Escriu un correu electrònic vàlid, per exemple nom@domini.cat.";
+      if (el.type === "tel") return "Escriu un telèfon de 9 xifres o més.";
+      return "Revisa aquest camp.";
+    }
+    function check(el) {
+      var id = el.id || el.name;
+      var err = document.getElementById(id + "-err");
+      var hint = el.getAttribute("data-hint-id");
+      if (el.validity.valid) {
+        el.removeAttribute("aria-invalid");
+        if (err) {
+          err.remove();
+          if (hint) el.setAttribute("aria-describedby", hint); else el.removeAttribute("aria-describedby");
+        }
+        return true;
+      }
+      if (!err) {
+        err = document.createElement("p");
+        err.className = "field-error";
+        err.id = id + "-err";
+        var box = el.closest(".field-check");
+        if (box) box.after(err); else el.closest(".field").appendChild(err);
+      }
+      err.textContent = message(el);
+      el.setAttribute("aria-invalid", "true");
+      if (!el.hasAttribute("data-hint-id") && el.getAttribute("aria-describedby")) el.setAttribute("data-hint-id", el.getAttribute("aria-describedby"));
+      el.setAttribute("aria-describedby", ((el.getAttribute("data-hint-id") || "") + " " + err.id).trim());
+      return false;
+    }
+    form.addEventListener("input", function (e) { if (e.target.hasAttribute("aria-invalid")) check(e.target); });
+    form.addEventListener("change", function (e) { if (e.target.hasAttribute("aria-invalid")) check(e.target); });
+
+    function contactLinks() {
+      var l = [];
+      if (c.phoneHref) l.push('truca\'ns al <a href="' + escHTML(c.phoneHref) + '">' + escHTML(c.phone) + "</a>");
+      if (c.whatsapp) l.push('escriu-nos per <a href="' + escHTML(c.whatsapp) + '">WhatsApp</a>');
+      if (c.email) l.push('envia un correu a <a href="mailto:' + escHTML(c.email) + '">' + escHTML(c.email) + "</a>");
+      return l.join(", ");
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!form.reportValidity()) return;
+      var invalid = [].filter.call(form.elements, function (el) { return el.willValidate && el.name !== "web" && !check(el); });
+      if (invalid.length) { invalid[0].focus(); return; }
       var submitBtn = form.querySelector('[type="submit"]');
       if (submitBtn) submitBtn.disabled = true;
-      var done = function (ok) {
+      var done = function (result) {
         if (submitBtn) submitBtn.disabled = false;
+        if (result === "ok") {
+          var panel = document.createElement("div");
+          panel.className = "form-done";
+          panel.tabIndex = -1;
+          panel.setAttribute("role", "status");
+          panel.innerHTML = "<h3>Hem rebut la teva consulta</h3>" +
+            "<p>Gràcies per escriure'ns. Et respondrem tan aviat com puguem.</p>" +
+            (c.phoneHref ? '<p>Si prefereixes parlar-ne abans, truca\'ns al <a href="' + escHTML(c.phoneHref) + '">' + escHTML(c.phone) + "</a>.</p>" : "");
+          form.replaceWith(panel);
+          panel.focus();
+          return;
+        }
         if (!status) return;
         status.hidden = false;
-        status.textContent = ok
-          ? "Gràcies. Hem rebut la teva consulta i et respondrem tan aviat com puguem."
-          : "Ara mateix no podem enviar el formulari. Prova de trucar-nos o escriu-nos per correu.";
+        status.classList.add("is-error");
+        status.innerHTML = result === "data"
+          ? "No hem pogut enviar la consulta perquè alguna dada no és vàlida. Revisa el correu electrònic i el telèfon."
+          : "Ara mateix no podem enviar el formulari. El que has escrit es manté aquí. Mentrestant, " + contactLinks() + ".";
         status.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
-        if (ok) form.reset();
       };
-      if (!endpoint) { setTimeout(function () { done(true); }, 500); return; }
+      if (!endpoint) { setTimeout(function () { done("ok"); }, 500); return; }
       fetch(endpoint, {
         method: "POST",
         headers: { "Accept": "application/json" },
         body: new FormData(form)
-      }).then(function (r) { done(r.ok); }).catch(function () { done(false); });
+      }).then(function (r) { done(r.ok ? "ok" : r.status === 400 ? "data" : "fail"); })
+        .catch(function () { done("fail"); });
     });
   }
 
@@ -453,7 +504,6 @@
     safe(mountContactBits, "mountContactBits");
     safe(mountFooterBits, "mountFooterBits");
 
-    safe(initSplash, "initSplash");
     safe(initHeader, "initHeader");
     safe(initNav, "initNav");
     safe(initReveals, "initReveals");

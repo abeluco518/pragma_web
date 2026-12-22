@@ -14,7 +14,7 @@ Ahí están, en un solo sitio, los contenidos que cambian a menudo:
 |---|---|
 | Teléfono, correo, WhatsApp, horario, enlace de cita online | bloque `contact` |
 | Dirección y horario de la sede | bloque `centers` |
-| Lista de servicios de cada área (nombre y descripción) | bloque `services` |
+| Lista de servicios de cada centro en la portada (nombre y enlace) | bloque `services` |
 | Los 6 pasos de la UAD | bloque `uad` |
 | Los principios de "cómo trabajamos" | bloque `method` |
 | **El equipo** (nombre, rol, área, foto) | bloque `team` |
@@ -60,7 +60,7 @@ Archivos principales (y su sección en el menú):
 - `nosaltres.html` — «Qui som» (proyecto + equipo, ancla `#equip`)
 - `contacte.html` — «Contacte»
 - `empresa.html` — «PRAGMA Empresa» (contenido del dossier comercial 2026: Assist, Managers, Teams, confidencialidad, modalidades). Sin precios: el dossier dice que van en propuesta comercial
-- `ajudes-i-suport.html` — de momento solo "Properament"
+- `ajudes-i-suport.html` — «Ajudes i suport» (Associació Pragma: cómo solicitar ayuda y cómo colaborar)
 - carpeta `serveis/` — una página por servicio
 - carpeta `legal/` — aviso legal, privacidad y cookies (pendientes de revisar con un abogado)
 

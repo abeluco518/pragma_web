@@ -20,7 +20,8 @@ foreach ($camps as $k => $_) {
   $d[$k] = trim(mb_substr((string)($_POST[$k] ?? ''), 0, $k === 'missatge' ? 5000 : 200));
 }
 $email = filter_var($d['email'], FILTER_VALIDATE_EMAIL); // també bloqueja salts de línia (injecció de capçaleres)
-if ($d['nom'] === '' || $d['missatge'] === '' || !$email || empty($_POST['privacitat'])) fi(false, 400);
+if ($d['nom'] === '' || $d['missatge'] === '' || !$email || empty($_POST['privacitat'])
+  || strlen(preg_replace('/\D/', '', $d['telefon'])) < 9) fi(false, 400); // telèfon: mateixa regla que el pattern del formulari
 
 $host = preg_replace('/^www\./i', '', (string)($_SERVER['HTTP_HOST'] ?? ''));
 if (!preg_match('/^[a-z0-9.-]+$/i', $host)) $host = 'pragmagrup.com';
