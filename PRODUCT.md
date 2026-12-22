@@ -49,7 +49,6 @@ A multidisciplinary assessment and diagnosis process (Avaluació i diagnòstic) 
 - PRAGMA Empresa does not replace emergency services or the occupational risk prevention service.
 
 **Undecided or missing:**
-- Enya Panadero's title: "Psicòloga clínica" in `lib/manifest.js`, "Psicòloga" in `nosaltres.html`.
 - Licence numbers and individual descriptions for the team.
 - Facts about reply times, the first visit and fees.
 
