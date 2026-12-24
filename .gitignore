@@ -1,1 +1,34 @@
+# Credencials: mai al repositori
 correu-config.php
+
+# --- Tot el que la web no necessita per funcionar (es queda només a l'ordinador) ---
+
+# Eines d'IA i els seus fitxers
+.claude/
+.agents/
+.codex/
+.impeccable/
+.mcp.json
+skills-lock.json
+CLAUDE.md
+graphify-out/
+
+# Documentació interna
+PRODUCT.md
+COM-EDITAR.md
+PRAGMA_Empresa_Dossier.md
+
+# Fotos originals sense publicar (la web fa servir les .webp d'assets/img/)
+assets/img/new-images/
+
+# Només per a proves en local
+package.json
+node_modules/
+
+# Sistema i editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

@@ -70,9 +70,9 @@ ErrorDocument 404 /404.html
 </Files>
 
 # Fitxers interns del repositori: mai accessibles des del navegador
-<FilesMatch "^(CLAUDE\.md|PRODUCT\.md|COM-EDITAR\.md|PRAGMA_Empresa_Dossier\.md|package\.json|skills-lock\.json|correu-config\.example\.php|\.gitignore)$">
+<FilesMatch "^(CLAUDE\.md|PRODUCT\.md|COM-EDITAR\.md|PRAGMA_Empresa_Dossier\.md|package\.json|skills-lock\.json|correu-config\.example\.php|\.gitignore|\.mcp\.json)$">
   Require all denied
 </FilesMatch>
 <IfModule mod_rewrite.c>
-  RewriteRule ^(\.claude|\.agents|\.codex|\.impeccable|graphify-out)(/|$) - [R=404,L]
+  RewriteRule ^(\.claude|\.agents|\.codex|\.impeccable|graphify-out|assets/img/new-images)(/|$) - [R=404,L]
 </IfModule>
